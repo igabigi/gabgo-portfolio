@@ -63,7 +63,7 @@ export interface SiteCopy {
 
 export const siteCopy: Record<Locale, SiteCopy> = {
   fr: {
-    metaDescription: 'Portfolio de Gabriel G., concepteur général.',
+    metaDescription: 'Portfolio de Gabriel G. — Électronique, logiciel et web.',
     nav: {
       work: 'Projets',
       about: 'À propos',
@@ -79,8 +79,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     },
     hero: {
       eyebrow: 'PORTFOLIO / 2026',
-      role: 'Concepteur général',
-      intro: 'Je donne forme aux idées, des premiers croquis aux expériences abouties.',
+      role: 'Électronique, logiciel & web',
+      intro: 'Projets techniques et prototypes, du circuit imprimé à l’interface web.',
       cta: 'Voir les projets',
       scrollHint: 'DÉFILER',
       directoryLabel: 'SOMMAIRE',
@@ -128,7 +128,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     },
   },
   en: {
-    metaDescription: 'Portfolio of Gabriel G., creative generalist.',
+    metaDescription: 'Portfolio of Gabriel G. — Hardware, software, and web.',
     nav: {
       work: 'Work',
       about: 'About',
@@ -144,8 +144,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     },
     hero: {
       eyebrow: 'PORTFOLIO / 2026',
-      role: 'Creative Generalist',
-      intro: 'I shape ideas, from first sketches to finished experiences.',
+      role: 'Hardware, software & web',
+      intro: 'Technical projects and prototypes, from circuit board to web interface.',
       cta: 'Explore work',
       scrollHint: 'SCROLL',
       directoryLabel: 'DIRECTORY',

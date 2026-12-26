@@ -120,7 +120,9 @@ function App() {
           }}
         >
           <span className="brand-wordmark">
-            Gabriel <span className="brand-accent">G.</span>
+            Gabriel
+            <br />
+            <span className="brand-accent">G.</span>
           </span>
         </a>
 
