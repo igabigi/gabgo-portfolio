@@ -662,3 +662,709 @@
     display: none;
   }
 }
+
+/* ---------- Featured Project Card Link ---------- */
+
+.project-card-link {
+  display: block;
+  text-decoration: none;
+}
+
+.project-card-link:hover .project-meta h3 {
+  color: var(--signal);
+}
+
+.project-card-link:hover .project-visual--pcb {
+  border-color: var(--signal);
+}
+
+.project-card-link > p {
+  margin: 8px 0 0;
+  color: #44453f;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.project-card-link > p span {
+  display: block;
+  color: var(--muted);
+}
+
+.project-visual--pcb {
+  display: block;
+  padding: 0;
+  transition: border-color 180ms ease;
+}
+
+/* ---------- Rotating PCB GIF Placeholder ---------- */
+
+.pcb-stage {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 320px;
+  overflow: hidden;
+  place-items: center;
+  background-color: #d8d8cf;
+  background-image:
+    linear-gradient(rgba(23, 24, 21, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 24, 21, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  perspective: 900px;
+}
+
+.pcb-stage--compact {
+  min-height: 248px;
+  background-size: 18px 18px;
+}
+
+.pcb-gif {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pcb-corner-tl,
+.pcb-corner-tr,
+.pcb-corner-br,
+.pcb-status-pill,
+.project-topbar,
+.spec-label,
+.ip-notice-tag,
+.pillar-number,
+.gallery-fig,
+.gallery-tag,
+.next-index,
+.splash-frame-head,
+.splash-frame-foot {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+}
+
+.pcb-corner-tl {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  color: var(--ink);
+}
+
+.pcb-corner-tr {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  color: var(--muted);
+}
+
+.pcb-corner-br {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 4px 7px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 8px;
+}
+
+.pcb-cross {
+  position: absolute;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.pcb-cross--tl {
+  top: 34px;
+  left: 14px;
+}
+
+.pcb-cross--br {
+  right: 14px;
+  bottom: 40px;
+}
+
+.pcb-turntable {
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  animation: pcb-spin 11s linear infinite;
+}
+
+.pcb-card {
+  position: relative;
+  width: 210px;
+  height: 132px;
+  transform-style: preserve-3d;
+}
+
+.pcb-stage--compact .pcb-card {
+  width: 158px;
+  height: 98px;
+}
+
+.pcb-card-face {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--ink);
+  background: #1f2b24;
+  box-shadow: 0 18px 28px rgba(23, 24, 21, 0.2);
+  backface-visibility: hidden;
+}
+
+.pcb-card-back {
+  background: #171f1a;
+  transform: rotateY(180deg);
+}
+
+.pcb-hole {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid #d7c38a;
+  border-radius: 50%;
+  background: #d8d8cf;
+}
+
+.pcb-hole--tl { top: 8px; left: 8px; }
+.pcb-hole--tr { top: 8px; right: 8px; }
+.pcb-hole--bl { bottom: 8px; left: 8px; }
+.pcb-hole--br { bottom: 8px; right: 8px; }
+
+.pcb-chip {
+  position: absolute;
+  top: 50%;
+  left: 34%;
+  width: 48px;
+  height: 38px;
+  border: 1px solid #d7c38a;
+  background: var(--ink);
+  transform: translate(-50%, -50%);
+}
+
+.pcb-stage--compact .pcb-chip {
+  width: 36px;
+  height: 28px;
+}
+
+.pcb-trace {
+  position: absolute;
+  background: #d7c38a;
+  opacity: 0.72;
+}
+
+.pcb-trace--a {
+  top: 38%;
+  left: 48%;
+  width: 34%;
+  height: 2px;
+}
+
+.pcb-trace--b {
+  top: 54%;
+  left: 48%;
+  width: 26%;
+  height: 2px;
+}
+
+.pcb-trace--c {
+  top: 54%;
+  left: 74%;
+  width: 2px;
+  height: 24%;
+}
+
+.pcb-pads {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  display: grid;
+  gap: 7px;
+  transform: translateY(-50%);
+}
+
+.pcb-pads i {
+  display: block;
+  width: 10px;
+  height: 6px;
+  border: 1px solid var(--signal);
+  background: var(--paper);
+}
+
+.pcb-silkscreen {
+  position: absolute;
+  bottom: 10px;
+  left: 24px;
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.pcb-silkscreen--back {
+  top: 50%;
+  bottom: auto;
+  left: 50%;
+  color: #d7c38a;
+  transform: translate(-50%, -50%);
+}
+
+.pcb-back-grid {
+  position: absolute;
+  inset: 18px;
+  border: 1px dashed rgba(215, 195, 138, 0.45);
+}
+
+.pcb-status-pill {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px 8px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 8px;
+}
+
+.pcb-status-pill b {
+  color: var(--signal);
+  font-weight: 700;
+}
+
+@keyframes pcb-spin {
+  0% {
+    transform: rotateX(18deg) rotateY(0deg);
+  }
+  50% {
+    transform: rotateX(10deg) rotateY(180deg);
+  }
+  100% {
+    transform: rotateX(18deg) rotateY(360deg);
+  }
+}
+
+/* ---------- Project Detail Page ---------- */
+
+.project-topbar {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--ink);
+  color: var(--muted);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.back-link:hover {
+  color: var(--signal);
+}
+
+.back-link span[lang='en'] {
+  color: var(--muted);
+}
+
+.project-hero {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: clamp(28px, 6vw, 72px);
+  padding-top: clamp(48px, 7vw, 84px);
+  padding-bottom: clamp(48px, 7vw, 84px);
+  border-bottom: 1px solid var(--ink);
+}
+
+.project-hero-copy h1 {
+  margin: 22px 0 14px -4px;
+  font-size: clamp(68px, 10vw, 140px);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.09em;
+}
+
+.project-hero-copy h1 span {
+  color: var(--signal);
+}
+
+.project-subtitle {
+  margin: 0 0 18px;
+  font-size: clamp(16px, 1.8vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.project-subtitle span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.project-summary {
+  max-width: 480px;
+  margin: 0;
+  color: #44453f;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.project-summary span {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.project-splash {
+  padding: 12px;
+  border: 1px solid var(--ink);
+  background: #e8e7e1;
+}
+
+.splash-frame-head,
+.splash-frame-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+}
+
+.splash-frame-head {
+  margin-bottom: 10px;
+}
+
+.splash-frame-foot {
+  margin-top: 10px;
+  font-size: 8.5px;
+  line-height: 1.5;
+}
+
+.project-spec-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--ink);
+}
+
+.spec-cell {
+  padding: 22px 20px 22px 0;
+  border-right: 1px solid var(--rule);
+}
+
+.spec-cell:not(:first-child) {
+  padding-left: 20px;
+}
+
+.spec-cell:last-child {
+  border-right: none;
+}
+
+.spec-label {
+  display: block;
+  color: var(--muted);
+  font-size: 8.5px;
+}
+
+.spec-label b {
+  font-weight: 400;
+}
+
+.spec-value {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+}
+
+.spec-value-en {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.project-section {
+  padding-top: clamp(56px, 8vw, 96px);
+  padding-bottom: clamp(56px, 8vw, 96px);
+  border-bottom: 1px solid var(--ink);
+}
+
+.project-section-grid {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: clamp(24px, 6vw, 72px);
+}
+
+.project-section-aside h2 {
+  margin: 14px 0 0;
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+
+.project-section-aside h2 span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.56em;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.project-prose {
+  display: grid;
+  gap: 24px;
+}
+
+.prose-pair p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.prose-pair p + p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.ip-notice {
+  padding: 18px 20px;
+  border: 1px solid var(--ink);
+  border-left: 4px solid var(--signal);
+  background: #eae9e2;
+}
+
+.ip-notice-tag {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--signal);
+  font-weight: 700;
+}
+
+.ip-notice p {
+  margin: 0;
+  color: #3a3b35;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.ip-notice p span {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.pillar-card {
+  padding: 24px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.pillar-number {
+  color: var(--signal);
+}
+
+.pillar-card h3 {
+  margin: 14px 0 10px;
+  font-size: 18px;
+  letter-spacing: -0.03em;
+}
+
+.pillar-card h3 span {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.pillar-card p {
+  margin: 0;
+  color: #44453f;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.pillar-card .pillar-en {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.gallery-item {
+  margin: 0;
+}
+
+.gallery-item--wide {
+  grid-column: 1 / -1;
+}
+
+.gallery-visual {
+  position: relative;
+  display: grid;
+  min-height: 240px;
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid var(--ink);
+  background-color: #dfded7;
+  background-image:
+    linear-gradient(rgba(23, 24, 21, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 24, 21, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.gallery-item--wide .gallery-visual {
+  min-height: 300px;
+  background-color: #d7d9d2;
+}
+
+.gallery-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-fig {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  color: var(--ink);
+}
+
+.gallery-watermark {
+  color: rgba(23, 24, 21, 0.12);
+  font-size: clamp(96px, 14vw, 180px);
+  font-weight: 800;
+  letter-spacing: -0.1em;
+  line-height: 1;
+}
+
+.gallery-tag {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 5px 8px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 8px;
+}
+
+.gallery-caption {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.gallery-caption span[lang='en'] {
+  color: var(--muted);
+}
+
+.gallery-caption p {
+  margin: 4px 0 0;
+  color: #44453f;
+  font-size: 12px;
+}
+
+.next-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.next-list li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.next-index {
+  color: var(--signal);
+  padding-top: 3px;
+}
+
+.next-list p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.next-list p + p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 800px) {
+  .project-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .project-spec-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .spec-cell {
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+    padding: 18px 12px 18px 0;
+  }
+
+  .spec-cell:not(:first-child) {
+    padding-left: 0;
+  }
+
+  .project-section-grid,
+  .pillar-grid,
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .project-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .project-spec-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .splash-frame-foot {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .pcb-stage {
+    min-height: 260px;
+  }
+}
