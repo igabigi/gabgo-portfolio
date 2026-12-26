@@ -285,6 +285,14 @@
   }
 }
 
+.hero-caption {
+  max-width: 500px;
+  margin: 18px 0 0;
+  color: var(--body);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
 .text-link {
   display: inline-flex;
   align-items: center;

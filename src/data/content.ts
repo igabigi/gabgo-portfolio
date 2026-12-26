@@ -22,6 +22,11 @@ export interface SiteCopy {
     intro: string
     cta: string
     scrollHint: string
+    flowLabels: {
+      mech: string
+      pcb: string
+      web: string
+    }
     directoryLabel: string
     directoryMeta: string
     directoryItems: {
@@ -63,7 +68,8 @@ export interface SiteCopy {
 
 export const siteCopy: Record<Locale, SiteCopy> = {
   fr: {
-    metaDescription: 'Portfolio de Gabriel G. — Électronique, logiciel et web.',
+    metaDescription:
+      'Portfolio de Gabriel G. — Conception mécanique, impression 3D, électronique et web.',
     nav: {
       work: 'Projets',
       about: 'À propos',
@@ -79,10 +85,16 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     },
     hero: {
       eyebrow: 'PORTFOLIO / 2026',
-      role: 'Électronique, logiciel & web',
-      intro: 'Projets techniques et prototypes, du circuit imprimé à l’interface web.',
+      role: 'Mécanique, impression 3D, électronique et web',
+      intro:
+        'Je conçois des prototypes complets en partant de la mécanique et de l’impression 3D jusqu’à l’électronique et l’interface web.',
       cta: 'Voir les projets',
       scrollHint: 'DÉFILER',
+      flowLabels: {
+        mech: 'MÉCA / 3D',
+        pcb: 'PCB',
+        web: 'WEB',
+      },
       directoryLabel: 'SOMMAIRE',
       directoryMeta: 'DISPONIBLE',
       directoryItems: [
@@ -105,14 +117,14 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     about: {
       eyebrow: '03 / PROFIL',
       title: 'À propos',
-      lead: 'Une approche transversale, entre idée, image et objet.',
-      body: 'Ajoutez ici quelques lignes sur votre parcours, votre approche et ce qui vous anime.',
-      disciplinesAria: 'Disciplines à compléter',
+      lead: 'Une approche pratique, de la pièce mécanique au système connecté.',
+      body: 'Conception CAD, prototypage par impression 3D, circuits électroniques sur mesure et interfaces web pour rendre les projets utilisables au quotidien.',
+      disciplinesAria: 'Disciplines',
       disciplines: [
-        'Discipline à ajouter',
-        'Discipline à ajouter',
-        'Discipline à ajouter',
-        'Discipline à ajouter',
+        'Conception mécanique & CAD',
+        'Impression 3D & prototypage',
+        'Électronique & PCB',
+        'Logiciel & interfaces web',
       ],
     },
     contact: {
@@ -128,7 +140,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     },
   },
   en: {
-    metaDescription: 'Portfolio of Gabriel G. — Hardware, software, and web.',
+    metaDescription:
+      'Portfolio of Gabriel G. — Mechanical design, 3D printing, electronics, and web.',
     nav: {
       work: 'Work',
       about: 'About',
@@ -144,10 +157,16 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     },
     hero: {
       eyebrow: 'PORTFOLIO / 2026',
-      role: 'Hardware, software & web',
-      intro: 'Technical projects and prototypes, from circuit board to web interface.',
+      role: 'Mechanical design, 3D printing, electronics, and web',
+      intro:
+        'I design and build functional prototypes—starting with mechanical design and 3D printing, through electronics and web interfaces.',
       cta: 'Explore work',
       scrollHint: 'SCROLL',
+      flowLabels: {
+        mech: 'MECH / 3D',
+        pcb: 'PCB',
+        web: 'WEB',
+      },
       directoryLabel: 'DIRECTORY',
       directoryMeta: 'AVAILABLE',
       directoryItems: [
@@ -170,14 +189,14 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     about: {
       eyebrow: '03 / PROFILE',
       title: 'About',
-      lead: 'A cross-disciplinary approach connecting idea, image, and object.',
-      body: 'Add a few lines about your background, your approach, and what drives your work.',
-      disciplinesAria: 'Disciplines to add',
+      lead: 'A hands-on approach, from mechanical part to connected system.',
+      body: 'CAD design, 3D-printed prototyping, custom electronics, and web interfaces built to make projects practical in everyday use.',
+      disciplinesAria: 'Disciplines',
       disciplines: [
-        'Add a discipline',
-        'Add a discipline',
-        'Add a discipline',
-        'Add a discipline',
+        'Mechanical design & CAD',
+        '3D printing & prototyping',
+        'Electronics & PCB',
+        'Software & web interfaces',
       ],
     },
     contact: {

@@ -1,31 +1,35 @@
 interface HeroFlowProps {
   ariaLabel: string
+  mechLabel: string
   pcbLabel: string
-  wirelessLabel: string
   webLabel: string
 }
 
 /**
- * Minimal industrial diagram showing the hardware → wireless → web workflow
- * visually instead of using hero body copy.
+ * Minimal industrial diagram showing the mechanics/3D → PCB → web workflow
+ * visually, leading with mechanical design and 3D printing.
  */
-function HeroFlow({ ariaLabel, pcbLabel, wirelessLabel, webLabel }: HeroFlowProps) {
+function HeroFlow({ ariaLabel, mechLabel, pcbLabel, webLabel }: HeroFlowProps) {
   return (
     <div className="hero-flow" role="img" aria-label={ariaLabel}>
       <div className="flow-grid" aria-hidden="true">
         <div className="flow-node">
           <div className="flow-icon">
             <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="10" y="14" width="44" height="36" stroke="currentColor" strokeWidth="1.75" />
-              <circle cx="15" cy="19" r="2" stroke="var(--signal)" strokeWidth="1.5" />
-              <circle cx="49" cy="19" r="2" stroke="var(--signal)" strokeWidth="1.5" />
-              <circle cx="15" cy="45" r="2" stroke="var(--signal)" strokeWidth="1.5" />
-              <circle cx="49" cy="45" r="2" stroke="var(--signal)" strokeWidth="1.5" />
-              <rect x="23" y="25" width="16" height="14" fill="currentColor" />
-              <path d="M39 29H46M39 35H46M18 32H23M31 20V25M31 39V44" stroke="currentColor" strokeWidth="1.5" />
+              <path
+                d="M32 10L50 20V40L32 50L14 40V20L32 10Z"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinejoin="miter"
+              />
+              <path d="M14 20L32 30L50 20" stroke="currentColor" strokeWidth="1.5" />
+              <path d="M32 30V50" stroke="currentColor" strokeWidth="1.5" />
+              <path d="M14 26.5L32 36.5L50 26.5" stroke="var(--signal)" strokeWidth="1.5" />
+              <path d="M14 33L32 43L50 33" stroke="currentColor" strokeWidth="1.25" opacity="0.65" />
+              <path d="M27 10L32 14L37 10" stroke="var(--signal)" strokeWidth="1.75" />
             </svg>
           </div>
-          <span className="flow-label">{pcbLabel}</span>
+          <span className="flow-label">{mechLabel}</span>
         </div>
 
         <div className="flow-link">
@@ -36,23 +40,20 @@ function HeroFlow({ ariaLabel, pcbLabel, wirelessLabel, webLabel }: HeroFlowProp
         <div className="flow-node">
           <div className="flow-icon">
             <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="32" cy="40" r="4" fill="var(--signal)" />
+              <rect x="10" y="14" width="44" height="36" stroke="currentColor" strokeWidth="1.75" />
+              <circle cx="15" cy="19" r="2" stroke="var(--signal)" strokeWidth="1.5" />
+              <circle cx="49" cy="19" r="2" stroke="var(--signal)" strokeWidth="1.5" />
+              <circle cx="15" cy="45" r="2" stroke="var(--signal)" strokeWidth="1.5" />
+              <circle cx="49" cy="45" r="2" stroke="var(--signal)" strokeWidth="1.5" />
+              <rect x="23" y="25" width="16" height="14" fill="currentColor" />
               <path
-                d="M23 33C25.4 30.6 28.6 29.2 32 29.2C35.4 29.2 38.6 30.6 41 33"
+                d="M39 29H46M39 35H46M18 32H23M31 20V25M31 39V44"
                 stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="square"
+                strokeWidth="1.5"
               />
-              <path
-                d="M17 26.5C21 22.5 26.3 20.2 32 20.2C37.7 20.2 43 22.5 47 26.5"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="square"
-              />
-              <path d="M32 44V52M24 52H40" stroke="currentColor" strokeWidth="1.75" />
             </svg>
           </div>
-          <span className="flow-label">{wirelessLabel}</span>
+          <span className="flow-label">{pcbLabel}</span>
         </div>
 
         <div className="flow-link">

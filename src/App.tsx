@@ -203,10 +203,11 @@ function App() {
             <div className="hero-copy">
               <HeroFlow
                 ariaLabel={copy.hero.role}
-                pcbLabel="PCB"
-                wirelessLabel="IOT"
-                webLabel="WEB"
+                mechLabel={copy.hero.flowLabels.mech}
+                pcbLabel={copy.hero.flowLabels.pcb}
+                webLabel={copy.hero.flowLabels.web}
               />
+              <p className="hero-caption">{copy.hero.intro}</p>
               <a className="text-link" href="#work">
                 {copy.hero.cta}
                 <span className="link-arrow" aria-hidden="true">↘</span>
