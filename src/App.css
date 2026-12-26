@@ -24,7 +24,6 @@
   border-bottom: 1px solid var(--ink);
 }
 
-.brand,
 .site-header nav,
 .ctrl-btn,
 .eyebrow,
@@ -57,22 +56,24 @@
 }
 
 .brand {
-  display: flex;
+  display: inline-flex;
   width: fit-content;
-  align-items: center;
-  gap: 10px;
-  font-weight: 700;
+  align-items: baseline;
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.07em;
   text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 150ms ease;
 }
 
-.brand-mark {
-  display: grid;
-  width: 28px;
-  height: 28px;
-  place-items: center;
-  color: var(--paper);
-  background: var(--ink);
-  font-size: 10px;
+.brand:hover {
+  opacity: 0.8;
+}
+
+.brand-accent {
+  color: var(--signal);
 }
 
 .site-header nav {
@@ -154,12 +155,12 @@
 .hero {
   position: relative;
   display: grid;
-  min-height: 580px;
+  min-height: 460px;
   grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
   column-gap: clamp(32px, 6vw, 80px);
-  padding-top: 64px;
-  padding-bottom: 96px;
+  padding-top: 56px;
+  padding-bottom: 84px;
   border-bottom: 1px solid var(--ink);
 }
 
@@ -185,22 +186,15 @@
 }
 
 .hero h1 {
-  margin: 24px 0 18px -6px;
-  font-size: clamp(76px, 12vw, 164px);
+  margin: 18px 0 18px -2px;
+  font-size: clamp(42px, 5.8vw, 76px);
   font-weight: 800;
-  line-height: 0.78;
-  letter-spacing: -0.095em;
+  line-height: 0.96;
+  letter-spacing: -0.055em;
 }
 
 .hero h1 span {
   color: var(--signal);
-}
-
-.hero-role {
-  margin: 28px 0 14px;
-  font-size: clamp(16px, 1.8vw, 22px);
-  font-weight: 700;
-  letter-spacing: -0.025em;
 }
 
 .hero-intro {

@@ -119,8 +119,9 @@ function App() {
             }
           }}
         >
-          <span className="brand-mark" aria-hidden="true">GG</span>
-          {showFlcb && <span>GABRIEL G.</span>}
+          <span className="brand-wordmark">
+            Gabriel <span className="brand-accent">G.</span>
+          </span>
         </a>
 
         <nav aria-label={copy.nav.ariaLabel}>
@@ -202,9 +203,8 @@ function App() {
                 {copy.hero.eyebrow}
               </p>
               <h1 id="hero-title">
-                Gabriel<br /><span>G.</span>
+                {copy.hero.role}<span>.</span>
               </h1>
-              <p className="hero-role">{copy.hero.role}</p>
               <p className="hero-intro">{copy.hero.intro}</p>
               <a className="text-link" href="#work">
                 {copy.hero.cta}
