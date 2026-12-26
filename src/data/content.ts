@@ -22,12 +22,14 @@ export interface SiteCopy {
     intro: string
     cta: string
     scrollHint: string
-    indexTag: string
-    artTopLeft: string
-    artTopRight: string
-    artBottomLeft: string
-    artBottomRight: string
-    artAria: string
+    directoryLabel: string
+    directoryMeta: string
+    directoryItems: {
+      num: string
+      label: string
+      meta: string
+      href: string
+    }[]
   }
   work: {
     eyebrow: string
@@ -81,12 +83,14 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       intro: 'Je donne forme aux idées, des premiers croquis aux expériences abouties.',
       cta: 'Voir les projets',
       scrollHint: 'DÉFILER',
-      indexTag: 'INDEX 01—04',
-      artTopLeft: 'FIG. 001',
-      artTopRight: 'INDEX',
-      artBottomLeft: 'STUDIO',
-      artBottomRight: '2026',
-      artAria: 'Index graphique minimaliste du portfolio',
+      directoryLabel: 'SOMMAIRE',
+      directoryMeta: 'DISPONIBLE',
+      directoryItems: [
+        { num: '01', label: 'FLCB', meta: 'PROJET VEDETTE', href: '#project/flcb' },
+        { num: '02', label: 'Projets', meta: 'SÉLECTION', href: '#work' },
+        { num: '03', label: 'À propos', meta: 'PROFIL', href: '#about' },
+        { num: '04', label: 'Contact', meta: 'OUVERT', href: '#contact' },
+      ],
     },
     work: {
       eyebrow: '02 / PROJETS',
@@ -144,12 +148,14 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       intro: 'I shape ideas, from first sketches to finished experiences.',
       cta: 'Explore work',
       scrollHint: 'SCROLL',
-      indexTag: 'INDEX 01—04',
-      artTopLeft: 'FIG. 001',
-      artTopRight: 'INDEX',
-      artBottomLeft: 'STUDIO',
-      artBottomRight: '2026',
-      artAria: 'Minimal graphic portfolio index',
+      directoryLabel: 'DIRECTORY',
+      directoryMeta: 'AVAILABLE',
+      directoryItems: [
+        { num: '01', label: 'FLCB', meta: 'FEATURED', href: '#project/flcb' },
+        { num: '02', label: 'Work', meta: 'SELECTED', href: '#work' },
+        { num: '03', label: 'About', meta: 'PROFILE', href: '#about' },
+        { num: '04', label: 'Contact', meta: 'OPEN', href: '#contact' },
+      ],
     },
     work: {
       eyebrow: '02 / WORK',

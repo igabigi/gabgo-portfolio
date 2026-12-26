@@ -120,7 +120,7 @@ function App() {
           }}
         >
           <span className="brand-mark" aria-hidden="true">GG</span>
-          <span>GABRIEL G.</span>
+          {showFlcb && <span>GABRIEL G.</span>}
         </a>
 
         <nav aria-label={copy.nav.ariaLabel}>
@@ -212,26 +212,38 @@ function App() {
               </a>
             </div>
 
-            <div className="hero-art" role="img" aria-label={copy.hero.artAria}>
-              <div className="art-topline">
-                <span>{copy.hero.artTopLeft}</span>
-                <span>{copy.hero.artTopRight}</span>
+            <nav className="hero-directory" aria-label={copy.hero.directoryLabel}>
+              <div className="directory-head">
+                <span>{copy.hero.directoryLabel}</span>
+                <span className="directory-status">
+                  <i className="status-dot" aria-hidden="true" />
+                  {copy.hero.directoryMeta}
+                </span>
               </div>
-              <div className="art-grid">
-                <span className="art-cross cross-one" aria-hidden="true">+</span>
-                <span className="art-cross cross-two" aria-hidden="true">+</span>
-                <div className="art-disc"><span>G</span></div>
-                <div className="art-bar" />
-              </div>
-              <div className="art-bottomline">
-                <span>{copy.hero.artBottomLeft}</span>
-                <span>{copy.hero.artBottomRight}</span>
-              </div>
-            </div>
+              <ul className="directory-list">
+                {copy.hero.directoryItems.map((item) => (
+                  <li key={item.num}>
+                    <a
+                      href={item.href}
+                      onClick={(event) => {
+                        if (item.href === FLCB_HASH) {
+                          event.preventDefault()
+                          openFlcb()
+                        }
+                      }}
+                    >
+                      <span className="dir-num">{item.num}</span>
+                      <span className="dir-label">{item.label}</span>
+                      <span className="dir-meta">{item.meta}</span>
+                      <span className="dir-arrow" aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
             <div className="hero-foot">
-              <span>{copy.hero.indexTag}</span>
-              <span>{copy.hero.scrollHint}&nbsp; ↓</span>
+              <a href="#work">{copy.hero.scrollHint}&nbsp; ↓</a>
             </div>
           </section>
 
