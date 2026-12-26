@@ -198,15 +198,8 @@ function App() {
         <FlcbPage locale={locale} onBack={() => goHomeSection('#work')} />
       ) : (
         <main>
-          <section className="hero frame" id="intro" aria-labelledby="hero-title">
+          <section className="hero frame" id="intro" aria-label={copy.nav.work}>
             <div className="hero-copy">
-              <p className="eyebrow">
-                <span className="status-dot" />
-                {copy.hero.eyebrow}
-              </p>
-              <h1 id="hero-title">
-                {copy.hero.role}<span>.</span>
-              </h1>
               <p className="hero-intro">{copy.hero.intro}</p>
               <a className="text-link" href="#work">
                 {copy.hero.cta}
