@@ -1,27 +1,34 @@
+import type { Locale } from '../data/content'
+
 interface PcbPlaceholderProps {
   /** Optional path to the real rotating PCB GIF. When set, replaces the animated placeholder. */
   src?: string | null
   alt?: string
   compact?: boolean
   figure?: string
+  locale?: Locale
 }
 
 /**
- * Displays the rotating PCB GIF when provided, or a stylized rotating 3D PCB
- * placeholder matching the portfolio's editorial grid aesthetic.
+ * Displays the rotating PCB GIF when provided, or a clean industrial rotating
+ * 3D PCB placeholder matching the portfolio theme.
  */
 function PcbPlaceholder({
   src = null,
   alt = 'Rotating FLCB PCB',
   compact = false,
   figure = 'FIG. 001',
+  locale = 'fr',
 }: PcbPlaceholderProps) {
+  const badgeText =
+    locale === 'fr' ? 'GIF PCB À VENIR' : 'ROTATING PCB GIF'
+
   if (src) {
     return (
       <div className={`pcb-stage ${compact ? 'pcb-stage--compact' : ''}`}>
         <img className="pcb-gif" src={src} alt={alt} />
         <span className="pcb-corner-tl">{figure}</span>
-        <span className="pcb-corner-br">FLCB / PCB GIF</span>
+        <span className="pcb-corner-br">FLCB</span>
       </div>
     )
   }
@@ -30,12 +37,10 @@ function PcbPlaceholder({
     <div
       className={`pcb-stage pcb-stage--placeholder ${compact ? 'pcb-stage--compact' : ''}`}
       role="img"
-      aria-label="Placeholder for rotating PCB GIF"
+      aria-label={badgeText}
     >
       <span className="pcb-corner-tl">{figure}</span>
-      <span className="pcb-corner-tr">GIF / 360°</span>
-      <span className="pcb-cross pcb-cross--tl" aria-hidden="true">+</span>
-      <span className="pcb-cross pcb-cross--br" aria-hidden="true">+</span>
+      <span className="pcb-corner-tr">360°</span>
 
       <div className="pcb-turntable" aria-hidden="true">
         <div className="pcb-card">
@@ -62,16 +67,12 @@ function PcbPlaceholder({
             <span className="pcb-hole pcb-hole--bl" />
             <span className="pcb-hole pcb-hole--br" />
             <span className="pcb-back-grid" />
-            <span className="pcb-silkscreen pcb-silkscreen--back">REV. —</span>
+            <span className="pcb-silkscreen pcb-silkscreen--back">FLCB</span>
           </div>
         </div>
       </div>
 
-      <div className="pcb-status-pill">
-        <span>PLACEHOLDER</span>
-        <b>/</b>
-        <span>ROTATING PCB GIF</span>
-      </div>
+      <span className="pcb-status-pill">{badgeText}</span>
     </div>
   )
 }

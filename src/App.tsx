@@ -2,18 +2,76 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import FlcbPage from './components/FlcbPage'
 import PcbPlaceholder from './components/PcbPlaceholder'
+import { type Locale, type Theme, siteCopy } from './data/content'
 import { flcbProject } from './data/flcb'
 
 const upcomingProjects = ['02', '03']
-const disciplines = ['01', '02', '03', '04']
 const FLCB_HASH = '#project/flcb'
+const LOCALE_KEY = 'gabgo-locale'
+const THEME_KEY = 'gabgo-theme'
 
 function isFlcbRoute() {
   return window.location.hash === FLCB_HASH
 }
 
+function getInitialLocale(): Locale {
+  try {
+    const saved = localStorage.getItem(LOCALE_KEY)
+    if (saved === 'fr' || saved === 'en') return saved
+  } catch {
+    // Ignore storage access errors
+  }
+  return 'fr'
+}
+
+function getInitialTheme(): Theme {
+  try {
+    const saved = localStorage.getItem(THEME_KEY)
+    if (saved === 'light' || saved === 'dark') return saved
+  } catch {
+    // Ignore storage access errors
+  }
+  if (
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-color-scheme: dark)').matches
+  ) {
+    return 'dark'
+  }
+  return 'light'
+}
+
 function App() {
   const [showFlcb, setShowFlcb] = useState<boolean>(() => isFlcbRoute())
+  const [locale, setLocale] = useState<Locale>(() => getInitialLocale())
+  const [theme, setTheme] = useState<Theme>(() => getInitialTheme())
+
+  const copy = siteCopy[locale]
+
+  useEffect(() => {
+    document.documentElement.lang = locale
+    const metaDesc = document.querySelector('meta[name="description"]')
+    if (metaDesc) {
+      metaDesc.setAttribute('content', copy.metaDescription)
+    }
+    try {
+      localStorage.setItem(LOCALE_KEY, locale)
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [locale, copy.metaDescription])
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    const metaTheme = document.querySelector('meta[name="theme-color"]')
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'dark' ? '#141513' : '#f3f2ec')
+    }
+    try {
+      localStorage.setItem(THEME_KEY, theme)
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [theme])
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -53,7 +111,7 @@ function App() {
         <a
           className="brand"
           href="#intro"
-          aria-label="Gabriel G., home"
+          aria-label={copy.header.homeAria}
           onClick={(event) => {
             if (showFlcb) {
               event.preventDefault()
@@ -64,7 +122,8 @@ function App() {
           <span className="brand-mark" aria-hidden="true">GG</span>
           <span>GABRIEL G.</span>
         </a>
-        <nav aria-label="Main navigation">
+
+        <nav aria-label={copy.nav.ariaLabel}>
           <a
             href="#work"
             onClick={(event) => {
@@ -74,7 +133,7 @@ function App() {
               }
             }}
           >
-            Projets <span lang="en">/ Work</span>
+            {copy.nav.work}
           </a>
           <a
             href="#about"
@@ -85,7 +144,7 @@ function App() {
               }
             }}
           >
-            À propos <span lang="en">/ About</span>
+            {copy.nav.about}
           </a>
           <a
             href="#contact"
@@ -96,51 +155,91 @@ function App() {
               }
             }}
           >
-            Contact
+            {copy.nav.contact}
           </a>
         </nav>
-        <span className="header-index">PORTFOLIO&nbsp; / &nbsp;2026</span>
+
+        <div className="header-controls">
+          <div className="control-group" role="group" aria-label="Language">
+            <button
+              type="button"
+              className={`ctrl-btn ${locale === 'fr' ? 'is-active' : ''}`}
+              onClick={() => setLocale('fr')}
+              aria-pressed={locale === 'fr'}
+            >
+              FR
+            </button>
+            <button
+              type="button"
+              className={`ctrl-btn ${locale === 'en' ? 'is-active' : ''}`}
+              onClick={() => setLocale('en')}
+              aria-pressed={locale === 'en'}
+            >
+              EN
+            </button>
+          </div>
+          <button
+            type="button"
+            className="ctrl-btn ctrl-btn--theme"
+            onClick={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
+            aria-label={theme === 'dark' ? copy.header.themeToLight : copy.header.themeToDark}
+            title={theme === 'dark' ? copy.header.themeToLight : copy.header.themeToDark}
+          >
+            <span className="theme-indicator" aria-hidden="true" />
+            <span>{theme === 'dark' ? copy.header.themeLabelLight : copy.header.themeLabelDark}</span>
+          </button>
+        </div>
       </header>
 
       {showFlcb ? (
-        <FlcbPage onBack={() => goHomeSection('#work')} />
+        <FlcbPage locale={locale} onBack={() => goHomeSection('#work')} />
       ) : (
         <main>
           <section className="hero frame" id="intro" aria-labelledby="hero-title">
             <div className="hero-copy">
-              <p className="eyebrow"><span className="status-dot" /> PORTFOLIO PERSONNEL&nbsp; / &nbsp;01—04</p>
-              <h1 id="hero-title">Gabriel<br /><span>G.</span></h1>
-              <p className="hero-role">Concepteur Général <span>/</span> <span lang="en">Creative Generalist</span></p>
-              <p className="hero-intro">
-                Je donne forme aux idées, des premiers croquis aux expériences abouties.
-                <span lang="en">I shape ideas, from first sketches to finished experiences.</span>
+              <p className="eyebrow">
+                <span className="status-dot" />
+                {copy.hero.eyebrow}
               </p>
+              <h1 id="hero-title">
+                Gabriel<br /><span>G.</span>
+              </h1>
+              <p className="hero-role">{copy.hero.role}</p>
+              <p className="hero-intro">{copy.hero.intro}</p>
               <a className="text-link" href="#work">
-                Découvrir les projets <span lang="en">/ Explore the work</span>
+                {copy.hero.cta}
                 <span className="link-arrow" aria-hidden="true">↘</span>
               </a>
             </div>
 
-            <div className="hero-art" role="img" aria-label="Abstract graphic portfolio index">
-              <div className="art-topline"><span>FIG. 001</span><span>DESIGN INDEX</span></div>
+            <div className="hero-art" role="img" aria-label={copy.hero.artAria}>
+              <div className="art-topline">
+                <span>{copy.hero.artTopLeft}</span>
+                <span>{copy.hero.artTopRight}</span>
+              </div>
               <div className="art-grid">
                 <span className="art-cross cross-one" aria-hidden="true">+</span>
                 <span className="art-cross cross-two" aria-hidden="true">+</span>
                 <div className="art-disc"><span>G</span></div>
                 <div className="art-bar" />
-                <span className="art-coordinate">LAT / LONG<br />COORDINATES</span>
-                <span className="art-caption">FORM / FUNCTION<br />IDEA / IMPACT</span>
               </div>
-              <div className="art-bottomline"><span>STUDIO NOTES</span><span>EST. 2026</span></div>
+              <div className="art-bottomline">
+                <span>{copy.hero.artBottomLeft}</span>
+                <span>{copy.hero.artBottomRight}</span>
+              </div>
             </div>
-            <div className="hero-foot"><span>FR / EN</span><span>SCROLL TO EXPLORE&nbsp; ↓</span><span>PERSONAL PORTFOLIO</span></div>
+
+            <div className="hero-foot">
+              <span>{copy.hero.indexTag}</span>
+              <span>{copy.hero.scrollHint}&nbsp; ↓</span>
+            </div>
           </section>
 
           <section className="work-section frame section-block" id="work" aria-labelledby="work-title">
             <div className="section-heading">
-              <p className="eyebrow">02&nbsp; / &nbsp;SELECTED WORK</p>
-              <h2 id="work-title">Projets sélectionnés <span lang="en">/ Selected work</span></h2>
-              <p className="section-note">Une sélection de projets personnels et techniques. <span lang="en">A selection of personal and technical projects.</span></p>
+              <p className="eyebrow">{copy.work.eyebrow}</p>
+              <h2 id="work-title">{copy.work.title}</h2>
+              <p className="section-note">{copy.work.note}</p>
             </div>
             <div className="project-grid">
               <article className="project-card project-card--featured">
@@ -155,22 +254,17 @@ function App() {
                   <div className="project-visual project-visual--pcb">
                     <PcbPlaceholder
                       src={flcbProject.heroMedia.src}
-                      alt={flcbProject.heroMedia.altEn}
+                      alt={flcbProject.heroMedia.alt[locale]}
                       compact
                       figure={`N° ${flcbProject.index}`}
+                      locale={locale}
                     />
                   </div>
                   <div className="project-meta">
-                    <h3>
-                      {flcbProject.titleFr}{' '}
-                      <span lang="en">/ {flcbProject.subtitleEn}</span>
-                    </h3>
+                    <h3>{flcbProject.title} — {flcbProject.subtitle[locale]}</h3>
                     <span className="project-arrow" aria-hidden="true">↗</span>
                   </div>
-                  <p>
-                    Contrôleur d’éclairage décoratif sans fil — carte PCB sur mesure et interface web.
-                    <span lang="en">Wireless decorative lighting controller — custom PCB and web interface.</span>
-                  </p>
+                  <p>{copy.work.featuredSummary}</p>
                 </a>
               </article>
 
@@ -179,13 +273,13 @@ function App() {
                   <div className="project-visual">
                     <span className="project-number">N° {number}</span>
                     <span className="project-placeholder" aria-hidden="true">{number}</span>
-                    <span className="project-status">À COMPLÉTER&nbsp; / &nbsp;TO COME</span>
+                    <span className="project-status">{copy.work.upcomingBadge}</span>
                   </div>
                   <div className="project-meta">
-                    <h3>Nom du projet <span lang="en">/ Project title</span></h3>
+                    <h3>{copy.work.upcomingTitle}</h3>
                     <span className="project-arrow" aria-hidden="true">↗</span>
                   </div>
-                  <p>Ajoutez une courte description du projet. <span lang="en">Add a short project description.</span></p>
+                  <p>{copy.work.upcomingDesc}</p>
                 </article>
               ))}
             </div>
@@ -193,17 +287,18 @@ function App() {
 
           <section className="about-section frame section-block" id="about" aria-labelledby="about-title">
             <div className="section-heading">
-              <p className="eyebrow">03&nbsp; / &nbsp;PROFILE</p>
-              <h2 id="about-title">À propos <span lang="en">/ About</span></h2>
+              <p className="eyebrow">{copy.about.eyebrow}</p>
+              <h2 id="about-title">{copy.about.title}</h2>
             </div>
             <div className="about-content">
-              <p className="about-lead">Une approche transversale, entre idée, image et expérience.</p>
+              <p className="about-lead">{copy.about.lead}</p>
               <div className="about-details">
-                <p>Ajoutez ici quelques lignes sur votre parcours, votre approche et ce qui vous anime.</p>
-                <p lang="en">Add a few lines about your background, your approach, and what drives your work.</p>
-                <div className="discipline-list" aria-label="Disciplines to add">
-                  {disciplines.map((number) => (
-                    <span key={number}><i>{number}</i> Discipline à ajouter <b lang="en">/ Add a discipline</b></span>
+                <p>{copy.about.body}</p>
+                <div className="discipline-list" aria-label={copy.about.disciplinesAria}>
+                  {copy.about.disciplines.map((label, idx) => (
+                    <span key={idx}>
+                      <i>0{idx + 1}</i> {label}
+                    </span>
                   ))}
                 </div>
               </div>
@@ -212,14 +307,13 @@ function App() {
 
           <section className="contact-section frame section-block" id="contact" aria-labelledby="contact-title">
             <div className="contact-index">
-              <p className="eyebrow">04&nbsp; / &nbsp;NEXT STEP</p>
-              <span>OPEN<br />BRIEF</span>
+              <p className="eyebrow">{copy.contact.eyebrow}</p>
+              <span>{copy.contact.badge}</span>
             </div>
             <div className="contact-copy">
-              <h2 id="contact-title">On imagine la suite ? <span lang="en">/ What’s next?</span></h2>
-              <p>Ajoutez votre adresse e-mail ou vos liens de contact pour finaliser cette section.</p>
-              <p lang="en">Add your email address or contact links to complete this section.</p>
-              <span className="contact-placeholder">COORDONNÉES À AJOUTER&nbsp; / &nbsp;<span lang="en">CONTACT DETAILS TO ADD</span></span>
+              <h2 id="contact-title">{copy.contact.title}</h2>
+              <p>{copy.contact.body}</p>
+              <span className="contact-placeholder">{copy.contact.placeholder}</span>
             </div>
           </section>
         </main>
@@ -227,7 +321,7 @@ function App() {
 
       <footer className="site-footer frame">
         <span>GABRIEL G. <i>© 2026</i></span>
-        <span>CONÇU AVEC INTENTION&nbsp; / &nbsp;<span lang="en">MADE WITH INTENTION</span></span>
+        <span>{copy.footer.note}</span>
         <a
           href="#top"
           onClick={(event) => {
@@ -235,7 +329,7 @@ function App() {
             window.scrollTo({ top: 0, behavior: 'smooth' })
           }}
         >
-          RETOUR EN HAUT&nbsp; ↑
+          {copy.footer.backToTop}
         </a>
       </footer>
     </div>
