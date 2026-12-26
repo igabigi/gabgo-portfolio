@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import FlcbPage from './components/FlcbPage'
+import HeroFlow from './components/HeroFlow'
 import PcbPlaceholder from './components/PcbPlaceholder'
 import { type Locale, type Theme, siteCopy } from './data/content'
 import { flcbProject } from './data/flcb'
@@ -200,7 +201,12 @@ function App() {
         <main>
           <section className="hero frame" id="intro" aria-label={copy.nav.work}>
             <div className="hero-copy">
-              <p className="hero-intro">{copy.hero.intro}</p>
+              <HeroFlow
+                ariaLabel={copy.hero.role}
+                pcbLabel="PCB"
+                wirelessLabel="IOT"
+                webLabel="WEB"
+              />
               <a className="text-link" href="#work">
                 {copy.hero.cta}
                 <span className="link-arrow" aria-hidden="true">↘</span>
